@@ -382,6 +382,11 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 .gth button:hover{opacity:.85;transform:translateY(-2px)}
 .gth button[aria-current=true]{opacity:1;border-color:var(--li)}
 .gth img{width:100%;height:100%;object-fit:cover;display:block}
+.hcov{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,40px)}
+.hcov .hl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.hcov .ht{font-size:clamp(38px,5vw,72px);font-weight:900;letter-spacing:-.05em;line-height:.92}
+.hcov.vc{background:radial-gradient(120% 90% at 100% 100%,#ff7a5c,#e56046 60%,#b8432e);color:#fff4ec}
+.hcov.vp{background:radial-gradient(120% 90% at 0 0,#fff,#ecefe8 60%,#d5d0c5);color:#02563d}
 .hmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #1f251f;padding-top:clamp(36px,5vw,64px)}
 .hmore>div{background:#0d110d;border:1px solid #1f251f;border-radius:22px;padding:clamp(22px,3vw,36px)}
 .hmore h3{font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:-.04em;margin:0 0 14px;font-weight:900}
@@ -441,10 +446,6 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
   <h2>Building HROne, <em>one touchpoint at a time.</em></h2>
   <p class="sub">Since 2022 I’ve been part of HROne’s in-house design team, working with Design Manager Ankit Agarwal on the brand, its launches, sub-brands, campaigns and merchandise. Team projects, shown with credit.</p>
   <div id="hrl"></div>
-  <div class="hmore">
-    <div><div class="hm">2022–2025 · Brand awareness · Community-led</div><h3>Campaigns <span class="hnd">&amp; launches</span></h3><p>Brand campaigns built for awareness and community reach, including <b>HR Is Always On</b> and <b>Easier Done than Said</b>.</p></div>
-    <div><div class="hm">2023–now · Apparel · Stationery · Culture</div><h3>Brand <span class="hnd">in hand</span></h3><p>The identity carried into things people wear and use every day, so HROne feels the same off the screen as on it.</p></div>
-  </div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
@@ -587,13 +588,15 @@ requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 {const HR=[
 {t:'HROne',a:'rebrand',m:'2023–2026<br>Brand identity · Visual system · Rollout',k:'One identity. Recognisable at every touchpoint.',p:['For HROne’s rebrand we built a visual system around its distinctive brand assets: the blackbuck mascot and the horn-inspired Ambition Arches. They shape a signature language of patterns and layouts made for recognition and recall.','The system carries across PROPEL, the CHRO Mindset Podcast, HR Commune, virtual events and AI summits, and out into signage, stationery and merchandise.'],img:['rebrand-main','rebrand-1','rebrand-2','rebrand-3','rebrand-4','rebrand-5']},
 {t:'HROne',a:'Studio',m:'2026<br>Branding · Website · Launch',k:'From a new product to a complete launch.',p:['HROne Studio is a no-code creation layer for HR teams. Its branding was taken from logo and visual identity through the website, PPC ads, sales material and launch campaigns.','One consistent identity, carried into product messaging, advertising and sales collateral at every stage of the launch.'],link:['Visit website ↗','https://hrone.studio/'],img:['studio-main','studio-1','studio-2','studio-3','studio-4','studio-5'],flip:1},
-{t:'Sub-brand',a:'identities',m:'2023–2026<br>Brand architecture',k:'Individual character. Shared recognition.',p:['Identities for PROPEL, the CHRO Mindset Podcast and HR Commune — each with its own voice, all clearly connected to HROne.','Built on the blackbuck and Ambition Arches, the system uses colour, typography and composition to tell each brand apart across websites, events, publications and campaigns.'],img:['sub-main']}
+{t:'Sub-brand',a:'identities',m:'2023–2026<br>Brand architecture',k:'Individual character. Shared recognition.',p:['Identities for PROPEL, the CHRO Mindset Podcast and HR Commune — each with its own voice, all clearly connected to HROne.','Built on the blackbuck and Ambition Arches, the system uses colour, typography and composition to tell each brand apart across websites, events, publications and campaigns.'],img:['sub-main']},
+{t:'Campaigns',a:'& launches',m:'2022–2025<br>Brand awareness · Community-led · Organic reach',k:'Campaigns people actually talk about.',p:['Brand campaigns built for awareness and community reach rather than paid push — ideas HR teams recognise themselves in and share.','Case studies: <b>HR Is Always On</b> (2025) and <b>Easier Done than Said</b>.'],cov:['vc','HR Is<br>Always On'],flip:1},
+{t:'Brand',a:'in hand',m:'2023–now<br>Apparel · Stationery · Culture',k:'The brand, off the screen.',p:['The visual identity carried into things people wear and use every day — apparel, stationery and culture pieces.','It brings the same consistency to HROne’s physical brand experience as its digital one.'],cov:['vp','Brand<br>in hand']}
 ];
 const host=document.getElementById('hrl');
 host.innerHTML=HR.map((h,i)=>`<article class="hproj${h.flip?' flip':''}" data-h="${i}">
  <div class="htx"><h3>${h.t} <span class="hnd">${h.a}</span></h3><div class="hm">${h.m}</div><p class="hk">${h.k}</p>${h.p.map(x=>`<p>${x}</p>`).join('')}${h.link?`<a class="btn" href="${h.link[1]}" target="_blank" rel="noopener">${h.link[0]}</a>`:''}</div>
- <div class="gal"><div class="gmain"><img src="hr/${h.img[0]}.jpg" alt="${h.t} ${h.a} — image 1" width="1400" height="788">${h.img.length>1?`<span class="gcount">1 / ${h.img.length}</span>`:''}</div>
- ${h.img.length>1?`<div class="gth" role="tablist" aria-label="${h.t} ${h.a} images">${h.img.map((m,j)=>`<button type="button" data-j="${j}" aria-label="Show image ${j+1}" aria-current="${j===0}"><img src="hr/${m}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+ <div class="gal">${h.cov?`<div class="gmain hcov ${h.cov[0]}"><span class="hl">HROne · ${h.m.split('<br>')[0]}</span><span class="ht">${h.cov[1]}</span></div>`:`<div class="gmain"><img src="hr/${h.img[0]}.jpg" alt="${h.t} ${h.a} — image 1" width="1400" height="788">${h.img.length>1?`<span class="gcount">1 / ${h.img.length}</span>`:''}</div>`}
+ ${h.img&&h.img.length>1?`<div class="gth" role="tablist" aria-label="${h.t} ${h.a} images">${h.img.map((m,j)=>`<button type="button" data-j="${j}" aria-label="Show image ${j+1}" aria-current="${j===0}"><img src="hr/${m}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
 </article>`).join('');
 host.addEventListener('click',e=>{const b=e.target.closest('.gth button');if(!b)return;const art=b.closest('.hproj'),h=HR[+art.dataset.h],j=+b.dataset.j,img=art.querySelector('.gmain img');
  art.querySelectorAll('.gth button').forEach(x=>x.setAttribute('aria-current',x===b));
