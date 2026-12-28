@@ -346,6 +346,9 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 .job.now::after{background:linear-gradient(var(--li),#2b3229 70%)}
 .job .d{font-weight:600;color:#9aa394}
 .job ul{color:#a9b1a3}
+.cov{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#151915}
+#dc .cov{aspect-ratio:16/9;border-radius:0}
+.card:hover .cov{filter:brightness(1.05)}
 </style>
 </head>
 <body>
@@ -395,9 +398,10 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 <section class="band" id="work"><div class="wrap">
   <div class="kick">02 · Selected work</div>
   <h2>Work that <em>ships.</em></h2>
-  <p class="sub">Brand, print, UI and campaign work for B2B SaaS. Filter by discipline and open any project.</p>
+  <p class="sub">Selected projects from my Behance — UI, branding, events and campaigns. Filter by discipline and open any project.</p>
   <div class="filters" id="filters" role="toolbar" aria-label="Filter work"></div>
   <div class="grid" id="grid"></div>
+  <div class="cta" style="justify-content:center;margin-top:40px"><a class="btn" href="https://www.behance.net/madhupriya3020" target="_blank" rel="noopener">See all work on Behance ↗</a></div>
 </div></section>
 
 
@@ -445,19 +449,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const REG='<svg class="r" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="15" cy="15" r="9"/><circle cx="15" cy="15" r="4"/><path d="M15 0v30M0 15h30"/></svg>';
 const SW='<span class="sw"><i style="background:#00b7eb"></i><i style="background:#ec008c"></i><i style="background:#ffe600"></i><i style="background:#111"></i></span>';
-const plate=(p,i)=>`<div class="plate p${p.v}"><div class="pm"><span>${String(i+1).padStart(2,'0')} · ${esc(p.cat)}</span><span>${esc(p.y)}</span></div><div class="pt">${esc(p.t)}</div><div class="pb">${SW}<span style="font-size:11px;letter-spacing:.18em;opacity:.7">${esc(p.size||'PROOF')}</span></div></div>`;
+const plate=(p,i)=>`<img class="cov" src="work/${p.img}.jpg" alt="${esc(p.t)} — project cover" loading="lazy" width="960" height="600">`;
+const BE='https://www.behance.net/madhupriya3020';
 const W=[
-{t:'HR Ops Benchmark 2026',cat:'Print',f:'print',v:0,y:'2026',size:'85 PP',d:'An 85-page research report based on 489 organisations, designed end to end.',tags:['Figma','Data viz','Editorial'],pts:['Cover, chapter openers and data pages','Data from 489 organisations turned into readable charts','Page 14 rebuilt from scratch for clarity']},
-{t:'HROne product UI',cat:'UI',f:'ui',v:1,y:'2022–now',size:'WEB + APP',d:'Web and mobile interfaces built with developers. Lifted user engagement by 20–25%.',tags:['Figma','Prototyping','Design system'],pts:['20–25% improvement in user engagement','User-centred web and mobile interfaces','Built closely with developers']},
-{t:'PROPEL conferences',cat:'Branding',f:'brand',v:2,y:'2026–27',size:'16×4 FT',d:'Event branding across Mumbai, Bengaluru and Delhi — digital and print.',tags:['Illustrator','Large format','Social'],pts:['Speaker social posts','HR Commune A5 brochure as editable SVG','16×4 ft stage banner','Promo banners for Bengaluru and Delhi']},
-{t:'HROne summits',cat:'Branding',f:'brand',v:3,y:'2026–27',size:'EVENT KIT',d:'HR Ops Excellence Summit, HR Tech Atlas and Payroll & Compliance Summit identities.',tags:['Figma','Photoshop','Print'],pts:['Event creatives and sponsorship flyer','Virtual event and PR creatives','Banner sets for the payroll summit']},
-{t:'Design system',cat:'UI',f:'ui',v:2,y:'2022–now',size:'TOKENS',d:'One system and brand guideline for marketing and product.',tags:['Figma','Components','Guidelines'],pts:['Maintained and scaled across marketing and product','Brand guidelines and component library']},
-{t:'Sales battlecards',cat:'Campaigns',f:'camp',v:1,y:'2026',size:'DECK',d:'Product brochures and competitive battlecards for the sales team.',tags:['Figma','Editorial'],pts:['Brochure cover directions','Head-to-head comparison battlecards']},
-{t:'The Watercooler Times',cat:'Print',f:'print',v:3,y:'2026',size:'12×10 FT',d:'A satirical broadsheet prop for an event at Novotel Mumbai.',tags:['Editorial','Large format','SVG'],pts:['Newspaper-style satire layout','12×10 ft editable SVG output']},
-{t:'ClearTax × HROne',cat:'Campaigns',f:'camp',v:0,y:'2026',size:'EMAIL',d:'ITR filing campaign — several email mailer directions.',tags:['Email','Co-brand'],pts:['Multiple mailer directions','Editable SVG hand-off']},
-{t:'Display & social',cat:'Social',f:'social',v:2,y:'2019–22',size:'ADS',d:'Web banners, display ads and social campaigns at LiangTuang, RNF and Shine Web Solution.',tags:['Photoshop','Illustrator'],pts:['Campaign creatives that improved engagement','Branding and social for multiple clients in parallel']}
+{t:'AI Summit Landing Page',img:'ai-summit',cat:'UI',f:'ui',y:'On Behance',d:'Landing page for HROne’s virtual AI Summit for HR — speaker line-up, key numbers and registration up front.',tags:['Landing page','Web design','Events'],pts:['Hero with event date and registration call to action','Speaker carousel and audience highlights','Designed in HROne’s brand system']},
+{t:'Website Design | UI Design',img:'hrone-website',cat:'UI',f:'ui',y:'On Behance',d:'Website pages for HROne — homepage, product messaging and content pages like the CHRO Mindset Podcast.',tags:['Website','UI design','B2B SaaS'],pts:['Homepage and inner page designs','Product messaging and award highlights','Content and podcast pages']},
+{t:'Cities Event — PROPEL',img:'propel-cities',cat:'Events',f:'event',y:'On Behance',d:'Venue branding for PROPEL’s city chapters, including the Delhi Chapter entrance arch and standees.',tags:['Event branding','Large format','Print'],pts:['Entrance arch and stage branding','Standees and city-specific artwork','Bilingual city lettering']},
+{t:'Brand Guideline Design System',img:'brand-guidelines',cat:'Branding',f:'brand',y:'On Behance',d:'Brand guideline system covering brand assets, illustration style, colours and design language.',tags:['Brand guidelines','Design system','Illustration'],pts:['Brand assets and logo usage','Illustration style','Colour and design-language pages']},
+{t:'PPT Deck Design',img:'ppt-deck',cat:'Presentations',f:'camp',y:'On Behance',d:'Sales and product presentation deck for HROne — HCM suite overview, AI features and company story.',tags:['Presentation','Sales enablement','B2B SaaS'],pts:['Product suite and marketplace slides','AI feature launch slides','Company overview slides']},
+{t:'Ecommerce Website for Electric Scooter and Bike',img:'ev-scooter',cat:'UI',f:'ui',y:'On Behance',d:'E-commerce website concept for an electric scooter and bike store — product-led hero, specs and shop by category.',tags:['E-commerce','Web design','UI design'],pts:['Product hero with key specs','Shop by category section','Clean, green retail look']},
+{t:'Travel Website Design',img:'travel-website',cat:'UI',f:'ui',y:'On Behance',d:'Travel booking website — hero, value highlights, top destinations and customer stories.',tags:['Web design','UI design','Landing page'],pts:['Illustrated hero with clear call to action','Top destinations carousel','Value and testimonial sections']},
+{t:'Email Design Template',img:'email-template',cat:'Campaigns',f:'camp',y:'On Behance',d:'Promotional email template for a multiplex — offer-led header, featured shows and food deals.',tags:['Email design','Campaigns'],pts:['Offer-first header','Modular content blocks','Mobile-friendly single-column layout']},
+{t:'Social Templates',img:'social-templates',cat:'Social',f:'social',y:'On Behance',d:'A set of social media creative templates for consistent, on-brand posting.',tags:['Social media','Templates'],pts:['Reusable post templates','Consistent typography and colour']}
 ];
-const F=[['all','All'],['brand','Branding'],['print','Print'],['ui','UI'],['camp','Campaigns'],['social','Social']];
+const F=[['all','All'],['ui','UI & Web'],['brand','Branding'],['event','Events'],['camp','Campaigns & decks'],['social','Social']];
 let cur='all',idx=0;
 function drawWork(){
   $('filters').innerHTML=F.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
@@ -465,7 +470,7 @@ function drawWork(){
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;drawWork()}});
 const dlg=$('dlg');
-function open(i){idx=(i+W.length)%W.length;const p=W[idx];$('dc').innerHTML=plate(p,idx);$('dm').innerHTML=`<div class="kick">${String(idx+1).padStart(2,'0')} <s>/</s> ${esc(p.cat)} <s>·</s> ${esc(p.y)}</div><h3>${esc(p.t)}</h3><p style="color:var(--mut)">${esc(p.d)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="pv"><button class="btn" id="pr">← Previous</button><button class="btn pri" id="nx">Next →</button></div>`;$('pr').onclick=()=>open(idx-1);$('nx').onclick=()=>open(idx+1);if(!dlg.open)dlg.showModal()}
+function open(i){idx=(i+W.length)%W.length;const p=W[idx];$('dc').innerHTML=plate(p,idx);$('dm').innerHTML=`<div class="kick">${String(idx+1).padStart(2,'0')} <s>/</s> ${esc(p.cat)} <s>·</s> ${esc(p.y)}</div><h3>${esc(p.t)}</h3><p style="color:var(--mut)">${esc(p.d)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="pv"><a class="btn" href="${BE}" target="_blank" rel="noopener">View on Behance ↗</a><button class="btn" id="pr">← Previous</button><button class="btn pri" id="nx">Next →</button></div>`;$('pr').onclick=()=>open(idx-1);$('nx').onclick=()=>open(idx+1);if(!dlg.open)dlg.showModal()}
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
 $('dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
