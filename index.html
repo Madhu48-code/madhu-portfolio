@@ -349,6 +349,17 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 .cov{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#151915}
 #dc .cov{aspect-ratio:16/9;border-radius:0}
 .card:hover .cov{filter:brightness(1.05)}
+
+/* disciplines marquee */
+.mq{border-block:1px solid #1c211c;background:#050605;overflow:hidden;padding-block:22px;margin-bottom:max(1.2vw,8px);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+.mq ul{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.mq li{font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#c9cfc4;white-space:nowrap;padding-inline:clamp(18px,2.4vw,34px);transition:color .25s}
+.mq li:hover{color:var(--li)}
+.mq li.st{color:var(--li);font-size:clamp(16px,1.4vw,20px);letter-spacing:0;padding-inline:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}}
 </style>
 </head>
 <body>
@@ -375,6 +386,7 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
   </div>
 </section>
 
+<div class="mq" role="region" aria-label="What I design"><div class="mqt"><ul><li>Brand Identity</li><li class="st" aria-hidden="true">*</li><li>UI / UX Systems</li><li class="st" aria-hidden="true">*</li><li>Editorial &amp; Print</li><li class="st" aria-hidden="true">*</li><li>Event Branding</li><li class="st" aria-hidden="true">*</li><li>Social Campaigns</li><li class="st" aria-hidden="true">*</li><li>Web Design</li><li class="st" aria-hidden="true">*</li><li>Presentation Design</li><li class="st" aria-hidden="true">*</li><li>Email Design</li><li class="st" aria-hidden="true">*</li><li>Design Systems</li><li class="st" aria-hidden="true">*</li></ul><ul aria-hidden="true"><li>Brand Identity</li><li class="st" aria-hidden="true">*</li><li>UI / UX Systems</li><li class="st" aria-hidden="true">*</li><li>Editorial &amp; Print</li><li class="st" aria-hidden="true">*</li><li>Event Branding</li><li class="st" aria-hidden="true">*</li><li>Social Campaigns</li><li class="st" aria-hidden="true">*</li><li>Web Design</li><li class="st" aria-hidden="true">*</li><li>Presentation Design</li><li class="st" aria-hidden="true">*</li><li>Email Design</li><li class="st" aria-hidden="true">*</li><li>Design Systems</li><li class="st" aria-hidden="true">*</li></ul></div></div>
 <main>
 <section class="band" id="about"><div class="wrap">
   <div class="ab">
