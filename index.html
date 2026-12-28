@@ -376,7 +376,7 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 .gmain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .gmain img.out{opacity:0;transform:scale(1.02)}
 .hproj:hover .gmain img{transform:scale(1.015)}
-.gcount{position:absolute;right:14px;bottom:14px;background:#060806cc;backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.06em}
+.gcount{position:absolute;right:14px;top:14px;z-index:2;background:#060806cc;backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.06em}
 .gth{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x mandatory}
 .gth button{flex:0 0 clamp(72px,14%,120px);aspect-ratio:16/10;border-radius:12px;overflow:hidden;padding:0;border:2px solid transparent;background:#0d110d;opacity:.5;transition:opacity .25s,border-color .25s,transform .25s;scroll-snap-align:start}
 .gth button:hover{opacity:.85;transform:translateY(-2px)}
@@ -389,10 +389,15 @@ main>section.ct{background:radial-gradient(90% 120% at 100% 0,#1a2611,#0a0d0a 60
 .hcov.vp{background:radial-gradient(120% 90% at 0 0,#fff,#ecefe8 60%,#d5d0c5);color:#02563d}
 .cases{margin-top:8px}
 .ck{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--li);margin-bottom:6px}
-.case-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;border-bottom:1px solid #262c26;padding-block:14px}
+.case-r{width:100%;background:none;border:0;border-bottom:1px solid #262c26;color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;border-bottom:1px solid #262c26;padding-block:14px}
 .case-r span{font-size:13px;color:var(--mut);letter-spacing:.08em}
 .case-r b{font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.02em}
-.case-r:last-child b{color:var(--li)}
+.case-r:hover b{color:var(--li)}
+.gmain video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transition:opacity .35s}
+.gmain video.out{opacity:0}
+.gplay{position:absolute;left:16px;bottom:16px;z-index:2;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--li);color:#0b0d08;font-weight:800;font-size:14px;letter-spacing:.04em;box-shadow:0 10px 30px -8px #000}
+.gth button.isv{position:relative}
+.gth button.isv::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;text-shadow:0 2px 8px #000;background:#0004}
 .hmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #1f251f;padding-top:clamp(36px,5vw,64px)}
 .hmore>div{background:#0d110d;border:1px solid #1f251f;border-radius:22px;padding:clamp(22px,3vw,36px)}
 .hmore h3{font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:-.04em;margin:0 0 14px;font-weight:900}
@@ -595,19 +600,27 @@ requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
 {t:'HROne',a:'rebrand',m:'2023–2026<br>Brand identity · Visual system · Rollout',k:'One identity. Recognisable at every touchpoint.',p:['For HROne’s rebrand we built a visual system around its distinctive brand assets: the blackbuck mascot and the horn-inspired Ambition Arches. They shape a signature language of patterns and layouts made for recognition and recall.','The system carries across PROPEL, the CHRO Mindset Podcast, HR Commune, virtual events and AI summits, and out into signage, stationery and merchandise.'],img:['rebrand-main','rebrand-1','rebrand-2','rebrand-3','rebrand-4','rebrand-5']},
 {t:'HROne',a:'Studio',m:'2026<br>Branding · Website · Launch',k:'From a new product to a complete launch.',p:['HROne Studio is a no-code creation layer for HR teams. Its branding was taken from logo and visual identity through the website, PPC ads, sales material and launch campaigns.','One consistent identity, carried into product messaging, advertising and sales collateral at every stage of the launch.'],link:['Visit website ↗','https://hrone.studio/'],img:['studio-main','studio-1','studio-2','studio-3','studio-4','studio-5'],flip:1},
 {t:'Sub-brand',a:'identities',m:'2023–2026<br>Brand architecture',k:'Individual character. Shared recognition.',p:['Identities for PROPEL, the CHRO Mindset Podcast and HR Commune — each with its own voice, all clearly connected to HROne.','Built on the blackbuck and Ambition Arches, the system uses colour, typography and composition to tell each brand apart across websites, events, publications and campaigns.'],img:['sub-main']},
-{t:'Campaigns',a:'& launches',m:'2022–2025<br>Brand awareness · Community-led · Organic reach',k:'Campaigns people actually talk about.',p:['Brand campaigns built for awareness and community reach rather than paid push, with ideas HR teams recognise themselves in and share.'],cases:[['01','HR Is Always On','2025'],['02','Easier Done than Said','Soon']],img:['campaign-main'],flip:1},
+{t:'Campaigns',a:'& launches',m:'2022–2025<br>Brand awareness · Community-led · Organic reach',k:'Campaigns people actually talk about.',p:['Brand campaigns built for awareness and community reach rather than paid push, with ideas HR teams recognise themselves in and share.','<b>HR Is Always On</b> marked the holiday season with a gift for HR leaders from HR Commune. HRs across the community shared it, turning a quiet thank-you into a moment the whole network saw.'],cases:[['01','HR Is Always On','2025',0,'▶'],['02','Easier Done than Said','Soon',1,'']],img:['v:hr-always-on','campaign-main'],flip:1},
 {t:'Brand',a:'in hand',m:'2023–now<br>Apparel · Stationery · Culture',k:'The brand, off the screen.',p:['The visual identity translated into things people wear, carry and use, from apparel and caps to notebooks, bags and a LEGO-style blackbuck desk collectible.','It brings the same consistency and character to HROne’s physical brand experience as its digital one.'],img:['merch-main','merch-1','merch-2','merch-3','merch-4','merch-5','merch-6']}
 ];
 const host=document.getElementById('hrl');
+const isV=m=>m.startsWith('v:'),nm=m=>m.replace('v:','');
+const media=(h,j,auto)=>{const m=h.img[j];return isV(m)?`<video src="hr/${nm(m)}.mp4" poster="hr/${nm(m)}.jpg" playsinline preload="none"${auto?' controls autoplay':''} aria-label="${h.t} ${h.a} — film"></video>`:`<img src="hr/${m}.jpg" alt="${h.t} ${h.a} — image ${j+1}" width="1400" height="788">`};
 host.innerHTML=HR.map((h,i)=>`<article class="hproj${h.flip?' flip':''}" data-h="${i}">
- <div class="htx"><h3>${h.t} <span class="hnd">${h.a}</span></h3><div class="hm">${h.m}</div><p class="hk">${h.k}</p>${h.p.map(x=>`<p>${x}</p>`).join('')}${h.cases?`<div class="cases"><div class="ck">Case studies</div>${h.cases.map(c=>`<div class="case-r"><span>${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div>`:''}${h.link?`<a class="btn" href="${h.link[1]}" target="_blank" rel="noopener">${h.link[0]}</a>`:''}</div>
- <div class="gal">${h.cov?`<div class="gmain hcov ${h.cov[0]}"><span class="hl">HROne · ${h.m.split('<br>')[0]}</span><span class="ht">${h.cov[1]}</span></div>`:`<div class="gmain"><img src="hr/${h.img[0]}.jpg" alt="${h.t} ${h.a} — image 1" width="1400" height="788">${h.img.length>1?`<span class="gcount">1 / ${h.img.length}</span>`:''}</div>`}
- ${h.img&&h.img.length>1?`<div class="gth" role="tablist" aria-label="${h.t} ${h.a} images">${h.img.map((m,j)=>`<button type="button" data-j="${j}" aria-label="Show image ${j+1}" aria-current="${j===0}"><img src="hr/${m}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+ <div class="htx"><h3>${h.t} <span class="hnd">${h.a}</span></h3><div class="hm">${h.m}</div><p class="hk">${h.k}</p>${h.p.map(x=>`<p>${x}</p>`).join('')}${h.cases?`<div class="cases"><div class="ck">Case studies</div>${h.cases.map(c=>`<button type="button" class="case-r" data-go="${c[3]}"><span>${c[0]}</span><b>${c[1]}</b><span>${c[2]} ${c[4]||''}</span></button>`).join('')}</div>`:''}${h.link?`<a class="btn" href="${h.link[1]}" target="_blank" rel="noopener">${h.link[0]}</a>`:''}</div>
+ <div class="gal"><div class="gmain">${media(h,0)}${isV(h.img[0])?'<button type="button" class="gplay" aria-label="Play film">▶ Watch the film</button>':''}${h.img.length>1?`<span class="gcount">1 / ${h.img.length}</span>`:''}</div>
+ ${h.img.length>1?`<div class="gth" role="tablist" aria-label="${h.t} ${h.a} media">${h.img.map((m,j)=>`<button type="button" data-j="${j}" aria-label="Show ${isV(m)?'film':'image '+(j+1)}" aria-current="${j===0}"${isV(m)?' class="isv"':''}><img src="hr/${nm(m)}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
 </article>`).join('');
-host.addEventListener('click',e=>{const b=e.target.closest('.gth button');if(!b)return;const art=b.closest('.hproj'),h=HR[+art.dataset.h],j=+b.dataset.j,img=art.querySelector('.gmain img');
- art.querySelectorAll('.gth button').forEach(x=>x.setAttribute('aria-current',x===b));
- img.classList.add('out');setTimeout(()=>{img.src=`hr/${h.img[j]}.jpg`;img.alt=`${h.t} ${h.a} — image ${j+1}`;img.onload=()=>img.classList.remove('out');if(img.complete)img.classList.remove('out')},180);
- art.querySelector('.gcount').textContent=`${j+1} / ${h.img.length}`});
+const show=(art,j,auto)=>{const h=HR[+art.dataset.h],g=art.querySelector('.gmain');
+ art.querySelectorAll('.gth button').forEach(x=>x.setAttribute('aria-current',+x.dataset.j===j));
+ const old=g.querySelector('img,video');old.classList.add('out');
+ setTimeout(()=>{g.querySelector('.gplay')?.remove();old.outerHTML=media(h,j,auto);const el=g.querySelector('img,video');
+  if(isV(h.img[j])&&!auto){const b=document.createElement('button');b.type='button';b.className='gplay';b.textContent='▶ Watch the film';b.setAttribute('aria-label','Play film');g.appendChild(b)}
+  const c=g.querySelector('.gcount');if(c)c.textContent=`${j+1} / ${h.img.length}`},180)};
+host.addEventListener('click',e=>{const art=e.target.closest('.hproj');if(!art)return;
+ const t=e.target.closest('.gth button');if(t){show(art,+t.dataset.j);return}
+ const c=e.target.closest('.case-r[data-go]');if(c&&c.dataset.go!==''){show(art,+c.dataset.go,true);art.querySelector('.gal').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const p=e.target.closest('.gplay');if(p){const v=art.querySelector('.gmain video');p.remove();v.controls=true;v.play().catch(()=>{})}});
 }
 drawWork();
 }
